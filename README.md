@@ -15,23 +15,11 @@ The agent reads flood defence Bid Forms (`.docx`), checks their claims against o
 
 ## Python files
 
-### Local scripts (Anthropic Claude)
-
-| File | Purpose |
-| --- | --- |
-| `main.py` | Main local agent. Watches `drop_folder/inbox/` for new or changed `.docx` Bid Forms and reviews each one with a Claude Managed Agent and custom tools (geocoding, OS grid conversion, Overpass, Planning Data, EA Data APIs and others). Writes reports to `drop_folder/reports/`, and run logs, traces and a config snapshot to `drop_folder/reports_meta/`. |
-| `main_simple.py` | Reviews the Bid Forms given on the command line, with no folder watching. Uses the same agent, tools and state as `main.py`. Usage: `python main_simple.py bid.docx [...] [-o DIR]`. |
-| `main_meta.py` | Meta analysis across the most recent reports from `main.py`. It sends the reports, bids, logs, traces and config to Claude in one request. Claude assesses how the agent performed and which data sources it used, and compares the results with the previous meta analysis. Supports `--dry-run` and `--no-compare`. |
-| `nextgis_openstreet.py` | Small test script for the NextGIS Overpass (OpenStreetMap) API. |
-| `os_names.py` | Standalone helper/test script for the OS Names API, including converting an OS grid reference to easting/northing. Not used by the agents, which convert grid references with their own `os_grid_to_latlon` tool. |
-
 ### Databricks notebooks (Unity Catalog)
 
 | File | Purpose |
 | --- | --- |
-| `main_databricks_cld.py` | Databricks version of `main.py` that uses Claude. It polls a UC volume `inbox/` for Bid Forms. A Delta history table tracks which files have been reviewed and retries failed reviews. Reports go to `reports/` and logs and traces go to `reports_meta/`. |
 | `main_databricks_gpt.py` | Same as above, but uses `system.ai.gpt-oss-120b` through the Databricks AI Gateway. The tool-calling loop runs inside the notebook. |
-| `main_meta_databricks_cld.py` | Databricks version of `main_meta.py` that uses Claude. It runs the meta analysis over recent reports in the volume. |
 | `main_meta_databricks_gpt.py` | Databricks version of `main_meta.py` that uses `gpt-oss-120b`. Inputs are trimmed harder to fit the model's smaller context window (about 131k tokens). |
 
 ### `supporting_notebooks/`
@@ -53,7 +41,7 @@ uv sync
 source .venv/Scripts/activate
 ```
 
-Create a `.env` file with the required keys: `ANTHROPIC_API_KEY` and `NEXTGIS_OVERPASS_KEY`. `OS_API_KEY` is only needed to run `os_names.py`. Then run:
+Create a `.env` file with the required key: `OVERPASS_API_KEY`. Then run:
 
 ```bash
 python main.py          # watch drop_folder/inbox
