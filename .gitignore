@@ -1,11 +1,70 @@
-# Python-generated files
-__pycache__/
-
-# Virtual environments
-.venv
-
-# Credentials
+# Secrets
 .env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+ENV/
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.ipynb_checkpoints/
+.python-version
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+*.code-workspace
+.history/
+*.vsix
+
+# Claude
+.claude/settings.local.json
+.claude/cache/
+CLAUDE.local.md
+.managed_agent_state.json
+pipeline_config.json
+.cache/
+
+# Generated reports
+drop_folder/reports/*
+drop_folder/reports_meta/*
+drop_folder/inbox/*
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Images
+diagrams/logos/*
 
 # Other
 .idea
+*temp*
+*tmp*
+*test*

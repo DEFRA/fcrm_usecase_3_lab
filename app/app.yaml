@@ -1,0 +1,20 @@
+command:
+  - streamlit
+  - run
+  - app.py
+
+env:
+  - name: APP_PASSWORD
+    valueFrom: app-password
+
+  - name: AI_BASE_URL
+    valueFrom: ai-base-url
+
+  - name: LLM_TOKEN
+    valueFrom: llm-token
+
+  - name: UC_VOLUME
+    valueFrom: volume
+
+  - name: STREAMLIT_GATHER_USAGE_STATS
+    value: "false"
